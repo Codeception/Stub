@@ -3,7 +3,11 @@
 
 
 
-#### *public static* never($params = null) 
+#### *public static* never($params = null)
+
+* `param mixed` $params
+* `return \Codeception\Stub\StubMarshaler`
+
 Checks if a method never has been invoked
 
 If method invoked, it will immediately throw an
@@ -11,7 +15,7 @@ exception.
 
 ```php
 <?php
-use \Codeception\Stub\Expected;
+use Codeception\Stub\Expected;
 
 $user = $this->make('User', [
      'getName' => Expected::never(),
@@ -20,9 +24,11 @@ $user = $this->make('User', [
 $user->someMethod();
 ```
 
- * `param mixed` $params
+#### *public static* once($params = null)
 
-#### *public static* once($params = null) 
+* `param mixed` $params
+* `return \Codeception\Stub\StubMarshaler`
+
 Checks if a method has been invoked exactly one
 time.
 
@@ -31,7 +37,7 @@ exception.
 
 ```php
 <?php
-use \Codeception\Stub\Expected;
+use Codeception\Stub\Expected;
 
 $user = $this->make(
     'User',
@@ -50,9 +56,11 @@ Alternatively, a function can be passed as parameter:
 Expected::once(function() { return Faker::name(); });
 ```
 
- * `param mixed` $params
+#### *public static* atLeastOnce($params = null)
 
-#### *public static* atLeastOnce($params = null) 
+* `param mixed` $params
+* `return \Codeception\Stub\StubMarshaler`
+
 Checks if a method has been invoked at least one
 time.
 
@@ -60,7 +68,7 @@ If the number of invocations is 0 it will throw an exception in verify.
 
 ```php
 <?php
-use \Codeception\Stub\Expected;
+use Codeception\Stub\Expected;
 
 $user = $this->make(
     'User',
@@ -81,11 +89,15 @@ Alternatively, a function can be passed as parameter:
 Expected::atLeastOnce(function() { return Faker::name(); });
 ```
 
- * `param mixed` $params
+#### *public static* exactly($count, $params = null)
 
-#### *public static* exactly($count, $params = null) 
+* `param int` $count
+* `param mixed` $params
+* `return \Codeception\Stub\StubMarshaler`
+
 Checks if a method has been invoked a certain amount
 of times.
+
 If the number of invocations exceeds the value it will immediately throw an
 exception,
 If the number is less it will later be checked in verify() and also throw an
@@ -93,8 +105,8 @@ exception.
 
 ``` php
 <?php
-use \Codeception\Stub;
-use \Codeception\Stub\Expected;
+use Codeception\Stub;
+use Codeception\Stub\Expected;
 
 $user = $this->make(
     'User',
@@ -114,7 +126,5 @@ Alternatively, a function can be passed as parameter:
 <?php
 Expected::exactly(function() { return Faker::name() });
 ```
-
- * `param mixed` $params
 
 

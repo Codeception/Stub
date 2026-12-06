@@ -76,8 +76,8 @@ trait Stub
      * $this->make(new User, ['name' => 'davert']);
      * ```
      *
-     * To replace method provide it's name as a key in second parameter
-     * and it's return value or callback function as parameter
+     * To replace method provide its name as a key in second parameter
+     * and its return value or callback function as parameter
      *
      * ``` php
      * <?php
@@ -116,8 +116,8 @@ trait Stub
      * $this->makeEmpty(new User, ['name' => 'davert']);
      * ```
      *
-     * To replace method provide it's name as a key in second parameter
-     * and it's return value or callback function as parameter
+     * To replace method provide its name as a key in second parameter
+     * and its return value or callback function as parameter
      *
      * ``` php
      * <?php
@@ -152,11 +152,11 @@ trait Stub
      *
      * ``` php
      * <?php
-     * * $this->makeEmptyExcept(new User, 'save');
+     * $this->makeEmptyExcept(new User, 'save');
      * ```
      *
-     * To replace method provide it's name as a key in second parameter
-     * and it's return value or callback function as parameter
+     * To replace method provide its name as a key in second parameter
+     * and its return value or callback function as parameter
      *
      * ``` php
      * <?php
@@ -191,11 +191,11 @@ trait Stub
      *
      * ``` php
      * <?php
-     * $this->construct(new User, ['autosave' => false), ['name' => 'davert']);
+     * $this->construct(new User, ['autosave' => false], ['name' => 'davert']);
      * ```
      *
-     * To replace method provide it's name as a key in third parameter
-     * and it's return value or callback function as parameter
+     * To replace method provide its name as a key in third parameter
+     * and its return value or callback function as parameter
      *
      * ``` php
      * <?php
@@ -222,7 +222,7 @@ trait Stub
      * ``` php
      * <?php
      * $this->constructEmpty('User', ['autosave' => false]);
-     * $this->constructEmpty('User', ['autosave' => false), ['name' => 'davert']);
+     * $this->constructEmpty('User', ['autosave' => false], ['name' => 'davert']);
      * ```
      *
      * Accepts either name of class or object of that class
@@ -232,8 +232,8 @@ trait Stub
      * $this->constructEmpty(new User, ['autosave' => false], ['name' => 'davert']);
      * ```
      *
-     * To replace method provide it's name as a key in third parameter
-     * and it's return value or callback function as parameter
+     * To replace method provide its name as a key in third parameter
+     * and its return value or callback function as parameter
      *
      * ``` php
      * <?php
@@ -241,7 +241,7 @@ trait Stub
      * $this->constructEmpty('User', array(), array('save' => true));
      * ```
      *
-     * **To create a mock, pass current testcase name as last argument:**
+     * **To create a mock, pass `Expected` as the method value:**
      *
      * ```php
      * <?php
@@ -278,8 +278,8 @@ trait Stub
      * $this->constructEmptyExcept(new User, 'save', ['autosave' => false], ['name' => 'davert']);
      * ```
      *
-     * To replace method provide it's name as a key in third parameter
-     * and it's return value or callback function as parameter
+     * To replace method provide its name as a key in third parameter
+     * and its return value or callback function as parameter
      *
      * ``` php
      * <?php
