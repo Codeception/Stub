@@ -44,8 +44,8 @@ class Stub
      * Stub::make(new User, ['name' => 'davert']);
      * ```
      *
-     * To replace method provide it's name as a key in second parameter
-     * and it's return value or callback function as parameter
+     * To replace method provide its name as a key in second parameter
+     * and its return value or callback function as parameter
      *
      * ```php
      * <?php
@@ -53,7 +53,7 @@ class Stub
      * Stub::make('User', ['save' => true]);
      * ```
      *
-     * **To create a mock, pass current testcase name as last argument:**
+     * **To create a mock, pass current testcase as last argument:**
      *
      * ```php
      * <?php
@@ -128,11 +128,11 @@ class Stub
      *
      * ```php
      * <?php
-     * * Stub::makeEmptyExcept(new User, 'save');
+     * Stub::makeEmptyExcept(new User, 'save');
      * ```
      *
-     * To replace method provide it's name as a key in second parameter
-     * and it's return value or callback function as parameter
+     * To replace method provide its name as a key in second parameter
+     * and its return value or callback function as parameter
      *
      * ```php
      * <?php
@@ -140,7 +140,7 @@ class Stub
      * Stub::makeEmptyExcept('User', 'save', ['isValid' => true]);
      * ```
      *
-     * **To create a mock, pass current testcase name as last argument:**
+     * **To create a mock, pass current testcase as last argument:**
      *
      * ```php
      * <?php
@@ -185,8 +185,8 @@ class Stub
      * Stub::makeEmpty(new User, ['name' => 'davert']);
      * ```
      *
-     * To replace method provide it's name as a key in second parameter
-     * and it's return value or callback function as parameter
+     * To replace method provide its name as a key in second parameter
+     * and its return value or callback function as parameter
      *
      * ```php
      * <?php
@@ -194,7 +194,7 @@ class Stub
      * Stub::makeEmpty('User', ['save' => true]);
      * ```
      *
-     * **To create a mock, pass current testcase name as last argument:**
+     * **To create a mock, pass current testcase as last argument:**
      *
      * ```php
      * <?php
@@ -224,7 +224,7 @@ class Stub
     }
 
     /**
-     * Clones an object and redefines it's properties (even protected and private)
+     * Clones an object and redefines its properties (even protected and private)
      *
      * @param       $obj
      * @param array $params
@@ -258,8 +258,8 @@ class Stub
      * Stub::construct(new User, ['autosave' => false], ['name' => 'davert']);
      * ```
      *
-     * To replace method provide it's name as a key in third parameter
-     * and it's return value or callback function as parameter
+     * To replace method provide its name as a key in third parameter
+     * and its return value or callback function as parameter
      *
      * ```php
      * <?php
@@ -267,7 +267,7 @@ class Stub
      * Stub::construct('User', [], ['save' => true]);
      * ```
      *
-     * **To create a mock, pass current testcase name as last argument:**
+     * **To create a mock, pass current testcase as last argument:**
      *
      * ```php
      * <?php
@@ -316,8 +316,8 @@ class Stub
      * Stub::constructEmpty(new User, ['autosave' => false], ['name' => 'davert']);
      * ```
      *
-     * To replace method provide it's name as a key in third parameter
-     * and it's return value or callback function as parameter
+     * To replace method provide its name as a key in third parameter
+     * and its return value or callback function as parameter
      *
      * ```php
      * <?php
@@ -325,7 +325,7 @@ class Stub
      * Stub::constructEmpty('User', [], ['save' => true]);
      * ```
      *
-     * **To create a mock, pass current testcase name as last argument:**
+     * **To create a mock, pass current testcase as last argument:**
      *
      * ```php
      * <?php
@@ -374,8 +374,8 @@ class Stub
      * Stub::constructEmptyExcept(new User, 'save', ['autosave' => false], ['name' => 'davert']);
      * ```
      *
-     * To replace method provide it's name as a key in third parameter
-     * and it's return value or callback function as parameter
+     * To replace method provide its name as a key in third parameter
+     * and its return value or callback function as parameter
      *
      * ```php
      * <?php
@@ -383,7 +383,7 @@ class Stub
      * Stub::constructEmptyExcept('User', 'save', [], ['save' => true]);
      * ```
      *
-     * **To create a mock, pass current testcase name as last argument:**
+     * **To create a mock, pass current testcase as last argument:**
      *
      * ```php
      * <?php
