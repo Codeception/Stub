@@ -7,10 +7,18 @@ trait ResetMocks
     protected function resetMockObjects()
     {
         $refl = new ReflectionObject($this);
-        while (!$refl->hasProperty('mockObjects')) {
+        while ($refl !== false) {
+            // PHPUnit >= 13.x keeps mocks in a MockObjectRegistry
+            if ($refl->hasProperty('mockObjectRegistry')) {
+                $refl->getProperty('mockObjectRegistry')->getValue($this)->clear();
+                return;
+            }
+            if ($refl->hasProperty('mockObjects')) {
+                $refl->getProperty('mockObjects')->setValue($this, array());
+                return;
+            }
             $refl = $refl->getParentClass();
         }
-        $prop = $refl->getProperty('mockObjects');
-        $prop->setValue($this, array());
+        throw new LogicException('Unable to locate PHPUnit mock object storage');
     }
 }

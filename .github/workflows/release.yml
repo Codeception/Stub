@@ -9,12 +9,13 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
+      fail-fast: false
       matrix:
-        php: [8.1, 8.2, 8.3, 8.4]
+        php: [8.1, 8.2, 8.3, 8.4, 8.5, 8.6]
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Setup PHP
       uses: shivammathur/setup-php@v2
@@ -25,7 +26,9 @@ jobs:
       run: composer validate
 
     - name: Install dependencies
-      run: composer update --prefer-source
+      uses: ramsey/composer-install@v4
+      with:
+        dependency-versions: highest
 
     - name: Run test suite
       run: php vendor/bin/phpunit tests
@@ -34,7 +37,7 @@ jobs:
     needs: [ tests ]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v1
         with:
           node-version: 22
