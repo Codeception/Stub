@@ -20,10 +20,51 @@ use PHPUnit\Runner\Version as PHPUnitVersion;
 use ReflectionClass;
 use ReflectionException;
 use RuntimeException;
+use WeakMap;
 
 class Stub
 {
     public static array $magicMethods = ['__isset', '__get', '__set'];
+
+    private static ?Closure $mockListener = null;
+
+    /**
+     * Mocks registered with a PHPUnit TestCase, which verifies them itself.
+     *
+     * @var WeakMap<PHPUnitMockObject, true>|null
+     */
+    private static ?WeakMap $testCaseMocks = null;
+
+    /**
+     * Sets a listener which receives mocks with expectations that are not verified by a PHPUnit TestCase.
+     * Intended for test frameworks to verify these mocks at the end of a test.
+     *
+     * The listener is called whenever `Expected` is bound to a mock, e.g. by `make()`, `copy()` or `update()`,
+     * so the same mock can be passed more than once. Pass `null` to remove the listener.
+     *
+     * Only mocks registered with a TestCase by this class (e.g. `make()` with `$testCase`) are excluded.
+     * Mocks created by PHPUnit itself, e.g. `$this->createMock()` combined with `update()`, are still passed
+     * to the listener although the TestCase verifies them too.
+     *
+     * ```php
+     * <?php
+     * $mocks = new SplObjectStorage();
+     * Stub::setMockListener(function (MockObject $mock) use ($mocks) {
+     *     $mocks->attach($mock);
+     * });
+     * // at the end of the test
+     * foreach ($mocks as $mock) {
+     *     $mock->__phpunit_verify();
+     * }
+     * Stub::setMockListener(null);
+     * ```
+     *
+     * @param (callable(PHPUnitMockObject): void)|null $listener
+     */
+    public static function setMockListener(?callable $listener): void
+    {
+        self::$mockListener = $listener === null ? null : Closure::fromCallable($listener);
+    }
 
     /**
      * Instantiates a class without executing a constructor.
@@ -480,6 +521,8 @@ class Stub
             } else {
                 $testCase->registerMockObject($mock);
             }
+            self::$testCaseMocks ??= new WeakMap();
+            self::$testCaseMocks[$mock] = true;
         }
 
         return $mock;
@@ -525,6 +568,8 @@ class Stub
             }
         }
 
+        $hasExpectations = false;
+
         foreach ($params as $param => $value) {
             // redefine method
             if ($reflectionClass->hasMethod($param)) {
@@ -534,6 +579,7 @@ class Stub
                         ->expects($marshaler->getMatcher())
                         ->method($param)
                         ->will(new ReturnCallback($marshaler->getValue()));
+                    $hasExpectations = true;
                 } elseif ($value instanceof Closure) {
                     $mock
                         ->method($param)
@@ -571,6 +617,10 @@ class Stub
                     $mock->{$param} = $value;
                 }
             }
+        }
+
+        if ($hasExpectations && self::$mockListener !== null && !isset(self::$testCaseMocks[$mock])) {
+            (self::$mockListener)($mock);
         }
     }
 

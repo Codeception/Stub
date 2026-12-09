@@ -3,6 +3,35 @@
 
 
 
+#### *public static* setMockListener(?callable $listener)
+
+* `param ?callable` $listener
+* `return void`
+
+Sets a listener which receives mocks with expectations that are not verified by a PHPUnit TestCase.
+
+Intended for test frameworks to verify these mocks at the end of a test.
+
+The listener is called whenever `Expected` is bound to a mock, e.g. by `make()`, `copy()` or `update()`,
+so the same mock can be passed more than once. Pass `null` to remove the listener.
+
+Only mocks registered with a TestCase by this class (e.g. `make()` with `$testCase`) are excluded.
+Mocks created by PHPUnit itself, e.g. `$this->createMock()` combined with `update()`, are still passed
+to the listener although the TestCase verifies them too.
+
+```php
+<?php
+$mocks = new SplObjectStorage();
+Stub::setMockListener(function (MockObject $mock) use ($mocks) {
+    $mocks->attach($mock);
+});
+// at the end of the test
+foreach ($mocks as $mock) {
+    $mock->__phpunit_verify();
+}
+Stub::setMockListener(null);
+```
+
 #### *public static* make($class, array $params = [], $testCase = false)
 
 * `template` RealInstanceType of object
