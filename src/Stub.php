@@ -12,7 +12,6 @@ use LogicException;
 use PHPUnit\Framework\MockObject\Generator as LegacyGenerator;
 use PHPUnit\Framework\MockObject\Generator\Generator;
 use PHPUnit\Framework\MockObject\MockObject as PHPUnitMockObject;
-use PHPUnit\Framework\MockObject\Rule\AnyInvokedCount;
 use PHPUnit\Framework\MockObject\Stub\ConsecutiveCalls;
 use PHPUnit\Framework\MockObject\Stub\ReturnCallback;
 use PHPUnit\Framework\MockObject\Stub\ReturnStub;
@@ -537,18 +536,15 @@ class Stub
                         ->will(new ReturnCallback($marshaler->getValue()));
                 } elseif ($value instanceof Closure) {
                     $mock
-                        ->expects(new AnyInvokedCount)
                         ->method($param)
                         ->will(new ReturnCallback($value));
                 } elseif ($value instanceof ConsecutiveMap) {
                     $consecutiveMap = $value;
                     $mock
-                        ->expects(new AnyInvokedCount)
                         ->method($param)
                         ->will(new ConsecutiveCalls($consecutiveMap->getMap()));
                 } else {
                     $mock
-                        ->expects(new AnyInvokedCount)
                         ->method($param)
                         ->will(new ReturnStub($value));
                 }
